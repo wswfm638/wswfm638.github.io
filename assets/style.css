@@ -377,6 +377,28 @@ h2 {
 
 .principles strong { color: var(--fg); font-weight: 650; }
 
+/* ---------- contact ---------- */
+.contact {
+  margin-top: 22px;
+  padding: 26px 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.contact p {
+  margin: 0 0 20px;
+  max-width: 62ch;
+  font-size: 15px;
+  color: var(--fg-dim);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* ---------- footer ---------- */
 footer {
   padding: 72px 0 56px;
