@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSH Tools — DeepSeek Harness 插件与自动化交付</title>
+<meta name="description" content="为 DeepSeek Harness 开发的开源插件：深度检索、会话管理。以及 Excel 数据、批量文档、抓取整理的自动化交付。">
+<meta name="author" content="DSH Tools">
+<meta property="og:title" content="DSH Tools — DeepSeek Harness 插件与自动化交付">
+<meta property="og:description" content="开源插件 + 能跑的数据与文档自动化工具。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">DeepSeek Harness · 开源插件 · 自动化交付</p>
+    <h1>给 Agent 造工具<br>也把重复的活做成能跑的东西</h1>
+    <p class="lede">
+      两个开源的 DeepSeek Harness 插件，加上一组处理数据、文档、抓取的自动化工具。
+      代码公开，能跑，能验证。
+    </p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/54638546381">GitHub</a>
+      <a class="btn ghost" href="#projects">看项目</a>
+    </div>
+  </div>
+  <div class="glow" aria-hidden="true"></div>
+</header>
+
+<section id="projects" class="wrap">
+  <h2>开源项目</h2>
+  <div class="grid">
+    <article class="card">
+      <div class="card-top">
+        <span class="dot dot-blue"></span>
+        <span class="tag">dsh-plugin</span>
+      </div>
+      <h3>dsh-deep-research</h3>
+      <p class="sub">深度检索插件</p>
+      <p>
+        一次调用最多 6 个查询 × 3 个引擎，倒数排名融合去重；正文提取自动剥导航广告、解 GBK；
+        站点发现能读 robots、sitemap、RSS；另有学术、Hacker News、npm、Stack Overflow 四个垂直索引。
+      </p>
+      <div class="meta">
+        <span>≈ 2,990 行</span><span>MIT</span><span>无需 API key</span>
+      </div>
+      <a class="link" href="https://github.com/54638546381/dsh-deep-research">查看源码 →</a>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <span class="dot dot-amber"></span>
+        <span class="tag">dsh-plugin</span>
+      </div>
+      <h3>dsh-delete</h3>
+      <p class="sub">会话删除插件</p>
+      <p>
+        侧边栏会话行的操作菜单里加一项「删除会话」，确认后连同磁盘上的对话日志一起移除；
+        同时注册 <code>delete_session</code> 工具，让 Agent 按 ID 批量删除。活着的会话拒绝删除。
+      </p>
+      <div class="meta">
+        <span>≈ 1,450 行</span><span>MIT</span><span>不可撤销</span>
+      </div>
+      <a class="link" href="https://github.com/54638546381/dsh-delete">查看源码 →</a>
+    </article>
+  </div>
+</section>
+
+<section id="work" class="wrap">
+  <h2>能交付的活</h2>
+  <p class="section-lede">目标明确、验收标准能写清楚的事，可以直接做。</p>
+  <div class="grid grid-2">
+    <div class="item">
+      <h4>Excel 与数据清洗</h4>
+      <p>多源表格自动识别表头与编码，去重、补缺失、解析混合日期，输出明细 / 汇总 / 质量报告和图表。</p>
+    </div>
+    <div class="item">
+      <h4>批量文档生成</h4>
+      <p>Excel 名单一键生成成套 Word/PDF：证书、合同、邀请函，自动排版、编号、日期。</p>
+    </div>
+    <div class="item">
+      <h4>抓取与整理</h4>
+      <p>公开数据采集、结构化入库、按日生成清单或简报。每天定时跑，不用人守着。</p>
+    </div>
+    <div class="item">
+      <h4>AI 工作流</h4>
+      <p>n8n / Dify / Coze 编排，或纯 Python 定时任务。带失败重试、日志和运行说明。</p>
+    </div>
+  </div>
+</section>
+
+<section id="principles" class="wrap">
+  <h2>怎么做事</h2>
+  <ol class="principles">
+    <li><strong>交付物可验证。</strong> 给能跑的东西和运行说明，不给只有口头承诺的进度。</li>
+    <li><strong>范围先写清。</strong> 什么算完成、异常怎么处理、含几轮修改，开工前定下来。</li>
+    <li><strong>实现方式说在前。</strong> 用 AI 工具辅助实现，交付前实测跑通；被问到就如实回答。</li>
+  </ol>
+</section>
+
+<footer class="wrap">
+  <p>
+    <a href="https://github.com/54638546381">github.com/54638546381</a>
+    <span class="sep">·</span>
+    用 GitHub Pages 托管
+    <span class="sep">·</span>
+    <span id="year">2026</span>
+  </p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
