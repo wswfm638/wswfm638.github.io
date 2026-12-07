@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DSH Tools — DeepSeek Harness 插件与自动化交付</title>
-<meta name="description" content="为 DeepSeek Harness 开发的开源插件：深度检索、会话管理。以及 Excel 数据、批量文档、抓取整理的自动化交付。">
+<meta name="description" content="为 DeepSeek Harness 开发的开源插件：深度检索、会话管理。以及 Excel 数据、批量文档、抓取整理的自动化交付，附真实运行输出。">
 <meta name="author" content="DSH Tools">
 <meta property="og:title" content="DSH Tools — DeepSeek Harness 插件与自动化交付">
-<meta property="og:description" content="开源插件 + 能跑的数据与文档自动化工具。">
+<meta property="og:description" content="两个开源插件，4,400+ 行代码，零运行时依赖。附真实运行输出。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b0d12">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -23,9 +23,17 @@
       两个开源的 DeepSeek Harness 插件，加上一组处理数据、文档、抓取的自动化工具。
       代码公开，能跑，能验证。
     </p>
+
+    <div class="stats">
+      <div><b>2</b><span>开源插件</span></div>
+      <div><b>4,400+</b><span>行代码</span></div>
+      <div><b>0</b><span>运行时依赖</span></div>
+      <div><b>3</b><span>公开仓库</span></div>
+    </div>
+
     <div class="cta">
       <a class="btn" href="https://github.com/54638546381">GitHub</a>
-      <a class="btn ghost" href="#projects">看项目</a>
+      <a class="btn ghost" href="#proof">看实际效果</a>
     </div>
   </div>
   <div class="glow" aria-hidden="true"></div>
@@ -67,6 +75,85 @@
       </div>
       <a class="link" href="https://github.com/54638546381/dsh-delete">查看源码 →</a>
     </article>
+  </div>
+</section>
+
+<section id="proof" class="wrap">
+  <h2>实际效果</h2>
+  <p class="section-lede">
+    下面都是<strong>真实跑出来的输出</strong>，原样贴上来。界面那张是示意（按插件实际行为绘制），已在图上标注。
+  </p>
+
+  <div class="proof">
+    <div class="proof-head">
+      <span class="proof-title">深度检索 · 3 个查询一次融合</span>
+      <span class="proof-tag">真实输出</span>
+    </div>
+    <pre class="term">Deep search · web · 8 results (of 27 found)
+Queries: 电鸭社区 远程工作 | AI 自动化 工作流 n8n 教程 | open source ai agent framework 2026
+Market: zh-CN
+
+1. 电鸭社区 -专注 远程工作 招聘交流 [360 Search]
+   https://eleduck.com/
+2. n8n教程：从安装到实战，零代码搭建 AI自动化工作流 [360 Search]
+   https://www.bilibili.com/video/BV1FGo6BdEQq
+3. goose | Your open source AI agent [360 Search]
+   https://goose-docs.ai/
+
+Notes: 2 result(s) matched only one query word and were dropped.
+       Bing returned results unrelated to a query and was ignored for that query.</pre>
+  </div>
+
+  <div class="proof">
+    <div class="proof-head">
+      <span class="proof-title">学术索引 · 一次查到带作者和日期的论文</span>
+      <span class="proof-tag">真实输出</span>
+    </div>
+    <pre class="term">Deep search · academic · 5 results
+Queries: LLM agent tool use benchmark
+
+1. Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for LLMs
+   https://arxiv.org/abs/2503.01763v2
+   Zhengliang Shi, Yuhan Wang, Lingyong Yan et al. (2025-03-03)
+2. MCPAgentBench: A Real-world Task Benchmark for LLM Agent MCP Tool Use
+   https://arxiv.org/abs/2512.24565v5
+   Zixiang Liu, Wenrui Liu, Elsie Dai et al. (2025-12-31)
+3. Agent-Trident: A Three-Level Progressive Diagnostic Benchmark
+   doi.org/10.18653/2026.findings-emnlp.1862 (2026-01-01)</pre>
+  </div>
+
+  <div class="proof">
+    <div class="proof-head">
+      <span class="proof-title">数据报表 · 3 种脏格式合并成一张表</span>
+      <span class="proof-tag">真实输出</span>
+    </div>
+    <div class="report-stats">
+      <div><b>181</b><span>原始行（3 个文件、3 种表头）</span></div>
+      <div><b>1</b><span>识别并删除的重复行</span></div>
+      <div><b>0</b><span>日期解析失败</span></div>
+      <div><b>5</b><span>输出工作表</span></div>
+    </div>
+    <pre class="term">$ python tools/excel_report.py --input demo/input --out 产出/汇总报表.xlsx
+
+[读取] 销售_1月.csv: 60 行, 命中列 ['日期','产品','区域','金额','数量']
+[读取] 销售_2月.csv: 61 行, 命中列 ['日期','产品','区域','金额','数量']   ← gbk 编码 + 英文表头
+[读取] 销售_3月.xlsx: 60 行, 命中列 ['日期','产品','区域','金额'], 缺失 ['数量']
+  合并后原始行数: 181
+  日期无法解析行数: 0
+  删除重复行数（规范化后识别）: 1
+  数量缺失/非数值行数: 60
+  最终明细行数: 180
+
+[OK] 报表已生成: 产出/汇总报表.xlsx
+     明细 180 行 | 区域 5 | 产品 5 | 月份 3</pre>
+  </div>
+
+  <div class="proof">
+    <div class="proof-head">
+      <span class="proof-title">会话删除 · 界面示意</span>
+      <span class="proof-tag tag-warn">示意图</span>
+    </div>
+    <img class="shot" src="assets/delete-plugin.svg" alt="会话删除插件界面示意：侧边栏操作菜单中的「删除会话」与确认对话框">
   </div>
 </section>
 
